@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import BootIntro from '../components/BootIntro.astro';
+
+interface Props { title?: string; description?: string }
+const {
+  title = 'Jenish Pathak | Systems Programmer & Robotics Developer',
+  description = 'Low-level systems software, static game recompilations and VEX V5 competition robotics in Adelaide, Australia.',
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <title>{title}</title>
+    <!-- Runs before paint so a repeat visit never flashes the overlay -->
+    <script is:inline>
+      try {
+        if (sessionStorage.getItem('boot-done')) document.documentElement.classList.add('boot-done');
+      } catch (e) {}
+    </script>
+    <style is:global>
+      html.boot-done #boot { display: none; }
+    </style>
+  </head>
+  <body>
+    <BootIntro />
+    <slot />
+  </body>
+</html>

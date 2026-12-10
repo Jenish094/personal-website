@@ -1,0 +1,21 @@
+---
+const stack = [
+  { name: 'C', note: 'firmware, kernels, robots', color: 'text-term-cyan border-term-cyan/30' },
+  { name: 'C++', note: 'recompilation, tooling', color: 'text-term-purple border-term-purple/30' },
+  { name: 'Rust', note: 'browsers, safe systems', color: 'text-term-amber border-term-amber/30' },
+  { name: 'TypeScript', note: 'web and tooling', color: 'text-term-green border-term-green/30' },
+  { name: 'x86_64 ASM', note: 'reverse engineering', color: 'text-term-red border-term-red/30' },
+];
+---
+<section id="stack" class="max-w-6xl mx-auto px-6 py-24">
+  <p class="section-label">// stack</p>
+  <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Tech stack</h2>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+    {stack.map((s) => (
+      <div class={`term-card p-5 font-mono border ${s.color}`}>
+        <div class="text-lg font-medium">{s.name}</div>
+        <div class="mt-2 text-xs text-muted">{s.note}</div>
+      </div>
+    ))}
+  </div>
+</section>

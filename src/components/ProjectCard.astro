@@ -1,0 +1,29 @@
+---
+interface Props {
+  name: string;
+  lang: string;
+  owner: string;
+  desc: string;
+  href: string;
+}
+const { name, lang, owner, desc, href } = Astro.props;
+
+const langColor: Record<string, string> = {
+  C: 'bg-term-cyan',
+  'C++': 'bg-term-purple',
+  Rust: 'bg-term-amber',
+  TypeScript: 'bg-term-green',
+};
+const dot = langColor[lang] ?? 'bg-muted';
+---
+<a href={href} target="_blank" rel="noopener noreferrer" class="term-card group p-6 flex flex-col h-full">
+  <div class="flex items-center justify-between font-mono text-xs text-muted">
+    <span>@{owner}</span>
+    <span class="text-term-green opacity-0 group-hover:opacity-100 transition-opacity">↗</span>
+  </div>
+  <h3 class="mt-4 font-mono text-xl text-white group-hover:text-term-green transition-colors">{name}</h3>
+  <p class="mt-3 text-sm text-zinc-400 leading-relaxed flex-1">{desc}</p>
+  <div class="mt-6 flex items-center gap-2 font-mono text-xs text-zinc-300">
+    <span class={`w-2.5 h-2.5 rounded-full ${dot}`}></span>{lang}
+  </div>
+</a>

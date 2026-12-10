@@ -1,0 +1,61 @@
+---
+const links = [
+  { title: 'Team Website', desc: 'Meet Team 41103C and follow the season.', href: 'https://jenish.tech', tag: 'web' },
+  { title: 'Code Documentation', desc: 'How the robot software is structured.', href: 'https://jenish.tech', tag: 'docs' },
+  { title: 'Competition Codebase', desc: 'The C source that runs on the V5 Brain.', href: 'https://github.com', tag: 'src' },
+];
+const stats = [
+  { k: 'Team', v: '41103C' },
+  { k: 'Season', v: '2026/2027 Override' },
+  { k: 'Platform', v: 'VEX V5' },
+];
+---
+<section id="vex" class="relative py-24 sm:py-32">
+  <div class="absolute inset-0 pointer-events-none"
+       style="background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(126,231,135,0.10), transparent 70%);"></div>
+
+  <div class="relative max-w-6xl mx-auto px-6">
+    <p class="section-label">// flagship</p>
+
+    <div class="rounded-2xl border border-term-green/40 bg-panel p-8 sm:p-14 shadow-[0_0_80px_-20px_rgba(126,231,135,0.35)]">
+      <div class="flex flex-wrap gap-2 mb-8 font-mono text-xs">
+        <span class="px-3 py-1 rounded-full bg-term-green/15 text-term-green border border-term-green/30">WORLDS QUALIFIED</span>
+        <span class="px-3 py-1 rounded-full bg-term-amber/15 text-term-amber border border-term-amber/30">THINK AWARD</span>
+        <span class="px-3 py-1 rounded-full bg-term-cyan/15 text-term-cyan border border-term-cyan/30">AUSTRALIAN NATIONALS</span>
+      </div>
+
+      <h2 class="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.05]">
+        VEX V5 Robotics<br />
+        <span class="text-term-green">Team 41103C</span>
+      </h2>
+
+      <p class="mt-6 max-w-3xl text-lg sm:text-xl text-zinc-400 leading-relaxed">
+        Competing in the <span class="text-white">2026/2027 Override season</span>. After winning the
+        <span class="text-term-amber">Think Award at Australian Nationals</span>, our team qualified for the
+        <span class="text-white">VEX Robotics World Championship</span>.
+      </p>
+
+      <dl class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4 font-mono">
+        {stats.map((s) => (
+          <div class="border border-line rounded-lg px-5 py-4 bg-bg/60">
+            <dt class="text-xs uppercase tracking-widest text-muted">{s.k}</dt>
+            <dd class="mt-1 text-lg text-term-green">{s.v}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+        {links.map((l) => (
+          <a href={l.href} target="_blank" rel="noopener noreferrer" class="term-card group p-6 block">
+            <div class="flex items-center justify-between font-mono text-xs text-muted">
+              <span>[{l.tag}]</span>
+              <span class="text-term-green group-hover:translate-x-1 transition-transform">↗</span>
+            </div>
+            <h3 class="mt-4 text-xl font-semibold text-white group-hover:text-term-green transition-colors">{l.title}</h3>
+            <p class="mt-2 text-sm text-zinc-400">{l.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

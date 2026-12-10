@@ -1,0 +1,42 @@
+---
+const links = [
+  { label: 'github/Jenish094', href: 'https://github.com/Jenish094' },
+  { label: 'github/jphwba', href: 'https://github.com/jphwba' },
+];
+---
+<header class="relative">
+  <nav class="max-w-6xl mx-auto px-6 py-6 flex items-center justify-between font-mono text-sm">
+    <span class="text-term-green">~/jenish.tech</span>
+    <div class="hidden sm:flex gap-6 text-muted">
+      <a href="#vex" class="hover:text-term-green">vex</a>
+      <a href="#projects" class="hover:text-term-green">projects</a>
+      <a href="#stack" class="hover:text-term-green">stack</a>
+      <a href="#contact" class="hover:text-term-green">contact</a>
+    </div>
+  </nav>
+
+  <section class="max-w-6xl mx-auto px-6 pt-16 pb-24 sm:pt-24 sm:pb-32">
+    <p class="font-mono text-sm text-muted mb-6">
+      <span class="text-term-green">jenish@adelaide</span>:<span class="text-term-cyan">~</span>$ whoami
+    </p>
+    <h1 class="text-4xl sm:text-6xl font-bold text-white tracking-tight leading-tight">
+      Jenish Pathak<span class="cursor ml-1"></span>
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg sm:text-xl text-zinc-400 leading-relaxed">
+      Building <span class="text-term-cyan">low-level systems software</span>,
+      <span class="text-term-purple">static game recompilations</span> and
+      <span class="text-term-amber">competition robotics</span> in Adelaide, Australia.
+    </p>
+    <div class="mt-10 flex flex-wrap gap-3 font-mono text-sm">
+      {links.map((l) => (
+        <a href={l.href} target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 border border-line bg-panel rounded-md hover:border-term-green hover:text-term-green transition-colors">
+          {l.label} ↗
+        </a>
+      ))}
+      <a href="#vex" class="px-4 py-2 border border-term-green/40 text-term-green rounded-md hover:bg-term-green/10 transition-colors">
+        ./see-robotics →
+      </a>
+    </div>
+  </section>
+</header>

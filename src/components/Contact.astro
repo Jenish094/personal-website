@@ -1,0 +1,69 @@
+---
+const email = 'mail@jenish.tech';
+const discord = '_jpbs0904';
+const instagram = '@jenishpathak94';
+---
+<section id="contact" class="max-w-6xl mx-auto px-6 py-24">
+  <p class="section-label">// contact</p>
+  <h2 class="text-3xl sm:text-4xl font-bold text-white mb-10">Get in touch</h2>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div class="term-card p-6">
+      <div class="font-mono text-xs text-muted">email</div>
+      <a href={`mailto:${email}`} class="mt-3 block font-mono text-term-cyan hover:underline break-all">{email}</a>
+      <button type="button" data-copy={email}
+        class="copy-btn mt-5 font-mono text-xs px-3 py-1.5 border border-line rounded hover:border-term-green hover:text-term-green transition-colors">
+        copy
+      </button>
+    </div>
+
+    <div class="term-card p-6">
+      <div class="font-mono text-xs text-muted">instagram</div>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+         class="mt-3 block font-mono text-term-purple hover:underline">{instagram}</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer"
+         class="mt-5 inline-block font-mono text-xs px-3 py-1.5 border border-line rounded hover:border-term-green hover:text-term-green transition-colors">
+        open ↗
+      </a>
+    </div>
+
+    <div class="term-card p-6">
+      <div class="font-mono text-xs text-muted">discord</div>
+      <div class="mt-3 font-mono text-term-amber">{discord}</div>
+      <button type="button" data-copy={discord}
+        class="copy-btn mt-5 font-mono text-xs px-3 py-1.5 border border-line rounded hover:border-term-green hover:text-term-green transition-colors">
+        copy username
+      </button>
+    </div>
+  </div>
+
+  <footer class="mt-24 pt-8 border-t border-line font-mono text-xs text-muted flex flex-wrap justify-between gap-2">
+    <span>© {new Date().getFullYear()} Jenish Pathak</span>
+    <span>Adelaide, Australia</span>
+  </footer>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) => {
+    const original = btn.textContent;
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copy ?? '';
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      btn.textContent = 'Copied!';
+      btn.classList.add('text-term-green', 'border-term-green');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('text-term-green', 'border-term-green');
+      }, 1500);
+    });
+  });
+</script>

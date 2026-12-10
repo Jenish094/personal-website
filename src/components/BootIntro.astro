@@ -1,0 +1,51 @@
+<div id="boot" class="fixed inset-0 z-[100] bg-bg flex items-center justify-center cursor-pointer transition-opacity duration-500" aria-hidden="true">
+  <div class="font-mono text-term-green text-lg sm:text-2xl px-6 w-full max-w-xl">
+    <div><span id="boot-line1"></span><span class="cursor" id="boot-cursor"></span></div>
+    <div class="text-muted text-sm mt-3" id="boot-line2"></div>
+    <div class="text-muted/60 text-xs mt-8">press any key or click to skip</div>
+  </div>
+</div>
+
+<script>
+  const boot = document.getElementById('boot');
+  if (boot && !document.documentElement.classList.contains('boot-done')) {
+    const l1 = document.getElementById('boot-line1')!;
+    const l2 = document.getElementById('boot-line2')!;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let finished = false;
+    const timers: number[] = [];
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      timers.forEach(clearTimeout);
+      try { sessionStorage.setItem('boot-done', '1'); } catch {}
+      boot.style.opacity = '0';
+      boot.style.pointerEvents = 'none';
+      setTimeout(() => document.documentElement.classList.add('boot-done'), 500);
+      window.removeEventListener('keydown', finish);
+    };
+
+    boot.addEventListener('click', finish);
+    window.addEventListener('keydown', finish);
+
+    if (reduced) {
+      l1.textContent = '> welcome to jenish.tech';
+      timers.push(window.setTimeout(finish, 400));
+    } else {
+      const text = '> welcome to jenish.tech';
+      let i = 0;
+      const type = () => {
+        if (finished) return;
+        l1.textContent = text.slice(0, ++i);
+        if (i < text.length) {
+          timers.push(window.setTimeout(type, 28));
+        } else {
+          timers.push(window.setTimeout(() => { l2.textContent = '[ ok ] mounting portfolio...'; }, 150));
+          timers.push(window.setTimeout(finish, 750));
+        }
+      };
+      timers.push(window.setTimeout(type, 150));
+    }
+  }
+</script>
